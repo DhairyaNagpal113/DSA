@@ -1,13 +1,18 @@
 class Solution {
 public:
     vector<int> getSneakyNumbers(vector<int>& nums) {
-        unordered_map<int, int> mp;
-        for(int i = 0; i < nums.size(); i++){
-            mp[nums[i]]++;
-        }
         vector<int> ans;
-        for(auto it: mp){
-            if(it.second >1) ans.push_back(it.first);
+        sort(nums.begin(), nums.end());
+        int count = 0;
+        for(int i = 0; i < nums.size(); i++){
+            if(count==0 && nums[i]!=i) {
+                ans.push_back(nums[i]);
+                count++;
+            }
+            if(count!=0 && nums[i]!=i-1) {
+                ans.push_back(nums[i]);
+                break;
+            }
         }
         return ans;
     }
